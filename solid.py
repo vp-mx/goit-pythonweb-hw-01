@@ -1,8 +1,18 @@
+import logging
+import sys
 from abc import ABC, abstractmethod
+
+logging.basicConfig(
+    stream=sys.stdout,
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+)
+
+logger = logging.getLogger(__name__)
 
 
 class Book:
-    def __init__(self, title: str, author: str, year: str):
+    def __init__(self, title: str, author: str, year: str) -> None:
         self.title = title
         self.author = author
         self.year = year
@@ -56,9 +66,10 @@ class LibraryManager:
     def show_books(self) -> None:
         books = self.library.get_books()
         if not books:
-            print("No books in the library.")
+            logger.info("No books in the library.")
+            return
         for book in books:
-            print(book)
+            logger.info(book)
 
 
 def main():
@@ -82,7 +93,7 @@ def main():
             case "exit":
                 break
             case _:
-                print("Invalid command. Please try again.")
+                logger.error("Invalid command. Please try again.")
 
 
 if __name__ == "__main__":
